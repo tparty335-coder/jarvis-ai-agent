@@ -42,12 +42,12 @@ if not BOT_TOKEN:
     print("خطأ: متغير TELEGRAM_BOT_TOKEN مش محدد.")
     sys.exit(1)
 
-if not ALLOWED_CHAT_ID:
+if not ALLOWED_CHAT_ID or not ALLOWED_CHAT_ID.lstrip("-").isdigit():
     print(
-        "تحذير أمان: TELEGRAM_ALLOWED_CHAT_ID مش محدد. "
-        "البوت هيرد على أي حد يكلمه، ده خطر لأنه عنده صلاحيات على إيميلك وملفاتك. "
-        "شوف تعليمات الإعداد في أعلى الملف ده."
+        "خطأ أمان حرج (Fail-Closed): يجب تحديد TELEGRAM_ALLOWED_CHAT_ID برقم صحيح "
+        "حتى لا يصبح البوت متاحاً لأي شخص على تليجرام."
     )
+    sys.exit(1)
 
 agent = JarvisAgent()
 

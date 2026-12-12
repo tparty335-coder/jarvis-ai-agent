@@ -1,5 +1,9 @@
 # Jarvis Agent — v0.2
 
+> **English Overview:** Modular Python AI Agent built on a multi-turn **Tool-Use Agent Loop** (`agent/core.py`) with persistent **SQLite long-term memory** (`agent/memory.py`), **32 modular tools** (AST-safe calculator, path-sandboxed file I/O, web search, Gmail OAuth cleanup with bulk confirmation gates, Microsoft Office generation, Pillow image processing, Telegram remote control), and **Defense-in-Depth code-level security** (`agent/security.py`).
+>
+> Run tests: `pytest -q` (see `tests/test_security_and_tools.py`).
+
 مساعد شخصي عامل بمنطق الـ **Agent Loop**: بياخد أوامرك، يقرر بنفسه هل
 محتاج يستخدم أداة (بحث، حاسبة، ملفات، ذاكرة، جيميل)، ينفذها فعليًا،
 ويرد عليك برد نهائي. ده الأساس اللي أي "AI Employee" أو "Jarvis" مبني
